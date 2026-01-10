@@ -3,8 +3,13 @@ package com.crisan.pizzeria.service;
 import com.crisan.pizzeria.persistence.entity.OrderEntity;
 import com.crisan.pizzeria.persistence.projection.OrderSummary;
 import com.crisan.pizzeria.persistence.repository.OrderRepository;
+import com.crisan.pizzeria.service.dto.RandomOrderDto;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import java.lang.reflect.Array;
 import java.time.LocalDate;
@@ -49,4 +54,10 @@ public class OrderService {
     public OrderSummary getSummary(int orderId){
         return this.orderRepository.findSummary(orderId);
     }
+
+    @Transactional
+    public boolean saveRandomOrder(RandomOrderDto dto){
+        return this.orderRepository.saveRandomOrder(dto.getIdCostumer(), dto.getMethod());
+    }
+
 }
